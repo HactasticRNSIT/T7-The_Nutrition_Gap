@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NutriScan — Your Results</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <!-- Chart.js from CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="../css/style.css"/>
+</head>
+<body class="dashboard-page">
+
+  <!-- HEADER -->
+  <header class="dash-header">
+    <a href="index.html" class="back-link">← Take Again</a>
+    <div class="dash-title">
+      <span class="emoji-icon">📊</span>
+      <h1 id="dashName">Your Nutrition Report</h1>
+    </div>
+  </header>
+
+  <main class="dash-container">
+
+    <!-- OVERALL RISK CARD -->
+    <div class="risk-card" id="riskCard">
+      <div class="risk-score-ring" id="scoreRing">
+        <span class="score-number" id="overallScore">—</span>
+        <span class="score-label">/ 100</span>
+      </div>
+      <div class="risk-info">
+        <div class="risk-badge" id="riskBadge">Loading…</div>
+        <p class="risk-desc" id="riskDesc"></p>
+      </div>
+    </div>
+
+    <!-- CHARTS -->
+    <div class="dash-grid">
+      <div class="chart-card">
+        <h3>Risk Breakdown</h3>
+        <p class="card-sub">Across 5 nutrition dimensions</p>
+        <div class="chart-wrap"><canvas id="radarChart"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>Score by Category</h3>
+        <p class="card-sub">Higher bar = higher risk</p>
+        <div class="chart-wrap"><canvas id="barChart"></canvas></div>
+      </div>
+    </div>
+
+    <!-- BARRIERS -->
+    <div class="barriers-card" id="barriersCard" style="display:none">
+      <h3>🚧 Detected Barriers</h3>
+      <p class="card-sub">These factors are contributing to your nutritional risk</p>
+      <div class="barrier-tags" id="barrierTags"></div>
+    </div>
+
+    <!-- AI TIPS -->
+    <div class="tips-card">
+      <div class="tips-header">
+        <h3>✨ Personalized Recommendations</h3>
+        <span class="ai-badge">AI-Generated</span>
+      </div>
+      <p class="card-sub">Based on your specific barriers and habits</p>
+      <div class="tips-list" id="tipsList"></div>
+    </div>
+
+    <!-- SCORE ROWS -->
+    <div class="breakdown-card">
+      <h3>📋 Detailed Scores</h3>
+      <div class="score-rows" id="scoreRows"></div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-section">
+      <a href="index.html" class="submit-btn">🔄 Analyze Another Person</a>
+    </div>
+
+  </main>
+
+  <footer class="footer">Built with ❤️ for NutriHack 2025 · Not a substitute for medical advice</footer>
+
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+{
+  "barriers": [
+    {
+      "id": "low_veggie",
+      "name": "Very low vegetable intake",
+      "category": "Diet Quality",
+      "icon": "🥦",
+      "description": "Eating fewer than 2 servings of vegetables per day increases risk of nutrient deficiency",
+      "quick_fix": "Add spinach to your morning eggs or have a banana as a snack"
+    },
+    {
+      "id": "high_junk",
+      "name": "High junk food consumption",
+      "category": "Diet Quality",
+      "icon": "🍟",
+      "description": "Eating junk food 5+ times a week displaces nutrition and increases risk of chronic disease",
+      "quick_fix": "Replace one junk meal per day with home-cooked rice and dal"
+    },
+    {
+      "id": "sleep_deprivation",
+      "name": "Sleep deprivation",
+      "category": "Lifestyle",
+      "icon": "😴",
+      "description": "Less than 7 hours of sleep increases cortisol and cravings for high-calorie foods",
+      "quick_fix": "Set a sleep alarm 30 minutes before your target bedtime"
+    },
+    {
+      "id": "high_stress",
+      "name": "Very high stress level",
+      "category": "Lifestyle",
+      "icon": "😤",
+      "description": "Chronic stress disrupts appetite hormones and leads to poor food choices",
+      "quick_fix": "A 10-minute walk or 5 deep breaths before meals reduces stress eating"
+    },
+    {
+      "id": "low_budget",
+      "name": "Low food budget",
+      "category": "Accessibility",
+      "icon": "💰",
+      "description": "Financial constraints limit food choices and access to fresh produce",
+      "quick_fix": "Eggs, lentils, and seasonal vegetables are cheap and highly nutritious"
+    },
+    {
+      "id": "no_cooking",
+      "name": "No time or ability to cook",
+      "category": "Accessibility",
+      "icon": "⏱️",
+      "description": "Reliance on outside food or delivery increases caloric intake and reduces nutrition",
+      "quick_fix": "Batch cook rice + dal once a week in 30 minutes for multiple meals"
+    },
+    {
+      "id": "emotional_eating",
+      "name": "Frequent emotional eating",
+      "category": "Emotional",
+      "icon": "💭",
+      "description": "Using food to cope with emotions leads to caloric excess and poor food choices",
+      "quick_fix": "Drink a full glass of water and wait 10 minutes before stress snacking"
+    },
+    {
+      "id": "low_water",
+      "name": "Very low water intake",
+      "category": "Hydration",
+      "icon": "💧",
+      "description": "Dehydration is often mistaken for hunger, leading to unnecessary snacking",
+      "quick_fix": "Keep a 1L bottle on your desk — refill it twice a day"
+    }
+  ]
+}

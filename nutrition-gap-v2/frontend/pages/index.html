@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NutriScan — Nutrition Risk Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css"/>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-badge">🔬 AI-Powered</div>
+    <h1>NutriScan</h1>
+    <p class="hero-sub">Uncover the hidden barriers preventing you from eating well</p>
+    <div class="hero-stats">
+      <span>⚡ 60-second assessment</span>
+      <span>🎯 Personalized insights</span>
+      <span>🔒 Private &amp; local</span>
+    </div>
+  </header>
+
+  <!-- FORM -->
+  <main class="form-container">
+    <form id="nutritionForm">
+
+      <!-- 01 Basic Info -->
+      <div class="form-section">
+        <div class="section-label">01 / Basic Info</div>
+        <h2>Who are you?</h2>
+        <div class="field-grid">
+          <div class="field">
+            <label>Your Name</label>
+            <input type="text" id="name" placeholder="e.g. Priya" required/>
+          </div>
+          <div class="field">
+            <label>Age</label>
+            <input type="number" id="age" placeholder="e.g. 21" min="10" max="99" value="21"/>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02 Eating Habits -->
+      <div class="form-section">
+        <div class="section-label">02 / Eating Habits</div>
+        <h2>What do you eat?</h2>
+        <div class="field-grid">
+          <div class="field">
+            <label>Meals per day 🍽️</label>
+            <input type="number" id="meals_per_day" min="0" max="10" value="3"/>
+          </div>
+          <div class="field">
+            <label>Vegetable servings per day 🥦</label>
+            <input type="number" id="veggies_per_day" min="0" max="20" value="1"/>
+          </div>
+          <div class="field">
+            <label>Junk food times per week 🍟</label>
+            <input type="number" id="junk_food_per_week" min="0" max="21" value="3"/>
+          </div>
+          <div class="field">
+            <label>Water glasses per day 💧</label>
+            <input type="number" id="water_glasses" min="0" max="20" value="4"/>
+          </div>
+        </div>
+
+        <div class="toggle-group">
+          <label>Do you skip breakfast? 🌅</label>
+          <div class="toggle-options" data-field="skips_breakfast">
+            <button type="button" class="toggle-btn active" data-value="no">No, Never</button>
+            <button type="button" class="toggle-btn" data-value="sometimes">Sometimes</button>
+            <button type="button" class="toggle-btn" data-value="yes">Yes, Often</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03 Lifestyle -->
+      <div class="form-section">
+        <div class="section-label">03 / Lifestyle</div>
+        <h2>How do you live?</h2>
+        <div class="field-grid">
+          <div class="field">
+            <label>Sleep hours per night 😴</label>
+            <input type="number" id="sleep_hours" min="2" max="12" step="0.5" value="6"/>
+          </div>
+          <div class="field">
+            <label>Exercise days per week 🏃</label>
+            <input type="number" id="exercise_days" min="0" max="7" value="2"/>
+          </div>
+        </div>
+        <div class="slider-group">
+          <label>Stress Level: <span id="stress-val">5</span>/10 😤</label>
+          <input type="range" id="stress_level" min="1" max="10" value="5"
+                 oninput="document.getElementById('stress-val').textContent = this.value"
+                 class="slider"/>
+          <div class="slider-labels"><span>Chill 😌</span><span>Overwhelmed 😰</span></div>
+        </div>
+      </div>
+
+      <!-- 04 Barriers -->
+      <div class="form-section">
+        <div class="section-label">04 / Hidden Barriers</div>
+        <h2>What holds you back?</h2>
+
+        <div class="toggle-group">
+          <label>Monthly food budget 💰</label>
+          <div class="toggle-options" data-field="budget">
+            <button type="button" class="toggle-btn" data-value="low">Tight 😬</button>
+            <button type="button" class="toggle-btn active" data-value="medium">Moderate 🙂</button>
+            <button type="button" class="toggle-btn" data-value="high">Comfortable 😊</button>
+          </div>
+        </div>
+
+        <div class="toggle-group">
+          <label>Time to cook at home ⏱️</label>
+          <div class="toggle-options" data-field="cooking_time">
+            <button type="button" class="toggle-btn" data-value="never">Never</button>
+            <button type="button" class="toggle-btn active" data-value="sometimes">Sometimes</button>
+            <button type="button" class="toggle-btn" data-value="often">Often</button>
+          </div>
+        </div>
+
+        <div class="toggle-group">
+          <label>Do you eat when stressed/bored? 😟</label>
+          <div class="toggle-options" data-field="emotional_eating">
+            <button type="button" class="toggle-btn" data-value="never">Never</button>
+            <button type="button" class="toggle-btn active" data-value="sometimes">Sometimes</button>
+            <button type="button" class="toggle-btn" data-value="often">Often</button>
+          </div>
+        </div>
+
+        <div class="toggle-group">
+          <label>Can you find culturally preferred foods nearby? 🍱</label>
+          <div class="toggle-options" data-field="cultural_food_access">
+            <button type="button" class="toggle-btn active" data-value="yes">Yes, easily</button>
+            <button type="button" class="toggle-btn" data-value="no">Not really</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ERROR MESSAGE -->
+      <div id="errorMsg" class="error-box" style="display:none"></div>
+
+      <!-- SUBMIT -->
+      <button type="submit" class="submit-btn" id="submitBtn">
+        <span id="btnText">Analyze My Nutrition Risk</span>
+        <svg id="btnArrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+        <!-- Spinner shown while waiting for API response -->
+        <svg id="btnSpinner" class="spinner" style="display:none" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+        </svg>
+      </button>
+
+    </form>
+  </main>
+
+  <footer class="footer">Built with ❤️ for NutriHack 2025 · Not a substitute for medical advice</footer>
+
+  <script src="../js/form.js"></script>
+</body>
+</html>
